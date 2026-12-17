@@ -1,7 +1,7 @@
 import HttpMethod from "../utils/http-utils.ts";
 import { TokenManager } from "./protheus.tokenManager.ts";
 import type { AuthTokenResponse, ProtheusApiConfig } from "./protheus.types.ts";
-
+import { posix } from "node:path";
 
 const GrantType = Object.freeze({
   PASSWORD: "password",
@@ -21,11 +21,15 @@ export default class ProtheusClient {
 
   getConfig = (): ProtheusApiConfig => this._config;
 
-  authBaseUrl = (refresh_token?: string | null): URL => {
-    const url = new URL(
+  authPath = (): string => {
+    return posix.join(
+      this._config.PROTHEUS_API_ENV,
       this._config.API_AUTH_ENDPOINT,
-      this._config.API_BASE_URL,
     );
+  };
+
+  authBaseUrl = (refresh_token?: string | null): URL => {
+    const url = new URL(this.authPath(), this._config.API_BASE_URL);
     let params: Record<string, string> = {
       grant_type: GrantType.PASSWORD,
       username: this._config.API_USER,

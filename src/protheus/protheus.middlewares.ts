@@ -49,7 +49,7 @@ export const forwardRequestMiddleware = (
       // 3. Map incoming headers, filter hop-by-hop headers, and inject Bearer token
       const forwardedHeaders = new Headers();
       for (const [key, value] of Object.entries(req.headers)) {
-        if (!value || config.HOP_BY_HOP_HEADERS.has(key.toLowerCase())) continue;
+        if (!value || config.HOP_BY_HOP_HEADERS.includes(key.toLowerCase())) continue;
 
         if (Array.isArray(value)) {
           value.forEach((v) => forwardedHeaders.append(key, v));
@@ -82,7 +82,7 @@ export const forwardRequestMiddleware = (
       // 6. Map response headers back to the client
       serviceRes.headers.forEach((value, key) => {
         if (
-          !config.HOP_BY_HOP_HEADERS.has(key.toLowerCase()) &&
+          !config.HOP_BY_HOP_HEADERS.includes(key.toLowerCase()) &&
           key.toLowerCase() !== "content-encoding"
         ) {
           res.setHeader(key, value);

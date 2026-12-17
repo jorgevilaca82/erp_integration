@@ -20,7 +20,8 @@ export interface ProtheusApiConfig {
   API_BASE_URL: string;
   API_USER: string;
   API_PASSWORD: string;
+  PROTHEUS_API_ENV: string;
   API_AUTH_ENDPOINT: string;
   API_WHITELISTED_PATHS: string[];
-  HOP_BY_HOP_HEADERS: Set<string>;
+  HOP_BY_HOP_HEADERS: string[];
 }

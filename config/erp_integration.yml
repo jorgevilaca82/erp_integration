@@ -1,0 +1,17 @@
+configs:
+  whitelistedPaths:
+    - /producao/all/restcremapet/getcremapet
+    - /producao/all/RESTExpedicao/api/v1/getAll
+    - /producao/all/RESTExpedicao/api/v1/getCode
+    - /producao/all/CONTRATO/get-contract-by-customer
+  hopByhopHeaders:
+    - host
+    - connection
+    - keep-alive
+    - proxy-authenticate
+    - proxy-authorization
+    - te
+    - trailers
+    - transfer-encoding
+    - upgrade
+    - content-length
